@@ -1,0 +1,14 @@
+# Render Blueprint. With this committed, "New > Blueprint" in Render reads it
+# and provisions the service for you. Plan names change over time — if Render
+# rejects `plan: free`, delete that line and pick the plan in the dashboard.
+services:
+  - type: web
+    name: soundwalk-assassins
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MASTER_KEY
+        sync: false # you'll be prompted to set this in the dashboard (don't commit it)

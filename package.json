@@ -1,0 +1,14 @@
+{
+  "name": "soundwalk-assassins",
+  "version": "0.1.0",
+  "description": "Browser-based Assassins game played as a sound walk. Players hunt their target by listening to live audio while moving through real space.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

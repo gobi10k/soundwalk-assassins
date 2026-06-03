@@ -1,0 +1,5 @@
+node_modules/
+recordings/*.wav
+.env
+.DS_Store
+npm-debug.log*

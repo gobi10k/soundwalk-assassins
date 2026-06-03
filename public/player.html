@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>PLAYER · SOUNDWALK ASSASSINS</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">SOUNDWALK<span class="dot">.</span>ASSASSINS</div>
+    <div class="sub" id="subtitle">player terminal</div>
+
+    <!-- JOIN -->
+    <section id="join" class="panel">
+      <span class="tag">access</span>
+      <label>access code</label>
+      <input id="code" maxlength="8" placeholder="••••" autocomplete="off" />
+      <label>codename</label>
+      <input id="name" maxlength="24" placeholder="who are you" autocomplete="off" />
+      <button id="joinBtn">Join Game</button>
+      <p class="muted" style="font-size:10px;line-height:1.6;margin-top:12px">
+        Joining shares your <span class="phos">location</span>, <span class="phos">microphone</span>
+        and plays <span class="phos">audio</span>. Use headphones — your own mic feeds your hunter.
+      </p>
+    </section>
+
+    <!-- WAITING -->
+    <section id="lobby" class="panel hide">
+      <span class="tag">standby</span>
+      <div class="big phos pulse">CONNECTED</div>
+      <p class="muted" style="font-size:12px">Waiting for the game master to begin the hunt…</p>
+      <div class="kv"><span class="k">codename</span><span class="v" id="lobbyName">—</span></div>
+      <div class="kv"><span class="k">gps fix</span><span class="v" id="lobbyGps">acquiring…</span></div>
+      <div class="kv"><span class="k">mic</span><span class="v" id="lobbyMic">—</span></div>
+    </section>
+
+    <!-- ACTIVE -->
+    <section id="game" class="hide">
+      <div class="panel">
+        <span class="tag">your status</span>
+        <div class="row">
+          <div>
+            <label>your mode</label>
+            <div class="big" id="yourMode">—</div>
+            <div class="muted" id="phaseTimer" style="font-size:11px">—</div>
+          </div>
+          <div>
+            <label>warnings</label>
+            <div class="big" id="warnings">0</div>
+            <div class="muted" style="font-size:11px" id="warnHint">move freely</div>
+          </div>
+        </div>
+        <div class="statgrid" style="margin-top:14px">
+          <div class="stat"><div class="n phos" id="alive">—</div><div class="l">alive</div></div>
+          <div class="stat"><div class="n" id="kills">0</div><div class="l">kills</div></div>
+          <div class="stat"><div class="n amber" id="coins" style="color:var(--amber)">0</div><div class="l">coins</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <span class="tag">target signal</span>
+        <p class="muted" style="font-size:11px;margin-top:2px">
+          You are listening to your target. Their forced mode is a clue —
+          match the audio to a signal nearby.
+        </p>
+        <div class="kv"><span class="k">target mode</span><span class="v" id="targetMode">—</span></div>
+        <label>incoming audio level</label>
+        <div class="meter"><i id="inLevel"></i></div>
+        <label style="margin-top:12px">your outgoing mic (your hunter hears this)</label>
+        <div class="meter you"><i id="outLevel"></i></div>
+      </div>
+
+      <div class="panel">
+        <span class="tag">proximity radar · <span id="radarRange">40</span> m</span>
+        <p class="muted" style="font-size:11px" id="radarHint">No signals in range.</p>
+        <div id="blips"></div>
+        <p class="muted" style="font-size:10px;margin-top:10px">
+          GPS accuracy ±<span id="acc">—</span> m. You can only assassinate a signal within range.
+          Pick wrong and you're out.
+        </p>
+      </div>
+    </section>
+
+    <!-- END STATES -->
+    <section id="dead" class="panel hide">
+      <span class="tag">terminated</span>
+      <div class="big danger-text" id="deadTitle">YOU ARE OUT</div>
+      <p class="muted" id="deadReason" style="font-size:12px"></p>
+    </section>
+
+    <section id="over" class="panel hide">
+      <span class="tag">game over</span>
+      <div class="big" id="overTitle">—</div>
+      <p class="muted" id="overSub" style="font-size:12px"></p>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hide"></div>
+  <script type="module" src="/player.js"></script>
+</body>
+</html>
